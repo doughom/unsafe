@@ -10,7 +10,10 @@
                 "python.terminal.activateEnvironment": true,
                 "python.defaultInterpreterPath": "venv/bin",
                 "remote.autoForwardPorts": false
-            }
+            },
+            "extensions": [
+                "GitHub.vscode-github-actions"
+            ]
         }
     },
     "features": {
