@@ -19,4 +19,4 @@ ENTRYPOINT [ "gunicorn" ]
 CMD [ "--bind", "0.0.0.0:8000", "app:app" ]
 
 HEALTHCHECK --start-period=10s \
-  CMD [ "curl", "--fail", "http://localhost:8000" ]
+  CMD [ "curl", "--fail", "--show-error", "--silent", "http://localhost:8000/livez" ]
