@@ -18,5 +18,5 @@ COPY app.py /
 ENTRYPOINT [ "gunicorn" ]
 CMD [ "--bind", "0.0.0.0:8000", "app:app" ]
 
-HEALTHCHECK --interval=2m --timeout=5s \
+HEALTHCHECK --start-period=10s \
   CMD [ "curl", "--fail", "http://localhost:8000" ]
