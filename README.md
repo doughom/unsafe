@@ -8,6 +8,7 @@
 | ---------- | --------------------- | ------------------------------------------------------------ |
 | `/`        | Container info        | `curl http://localhost:8000`                                 |
 | `/command` | Remote code execution | `curl --json '["sleep", "5"]' http://localhost:8000/command` |
+| `/procs`   | Process list          | `curl http://localhost:8000/procs`                           |
 | `/livez`   | Liveness probe        | `curl http://localhost:8000/livez`                           |
 | `/readyz`  | Readiness probe       | `curl http://localhost:8000/readyz`                          |
 

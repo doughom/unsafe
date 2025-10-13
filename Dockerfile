@@ -4,6 +4,7 @@ EXPOSE 8000
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
   curl=8.* \
+  procps=2:4.0.* \
   sudo=1.9.* \
   && rm -rf /var/cache/apt/* /var/lib/apt/lists/*
 

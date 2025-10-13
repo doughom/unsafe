@@ -46,6 +46,24 @@ def command():
         return jsonify({"error": "not json list"}), 400
 
 
+@app.route("/procs")
+def process_list():
+    command = ["ps", "--no-headers", "--format", "pid,uid,args"]
+    output = subprocess.run(command, capture_output=True, text=True, timeout=5).stdout
+
+    processes = [
+        {
+            "pid": int(p.strip().split()[0]),
+            "uid": int(p.strip().split()[1]),
+            "command": " ".join(p.strip().split()[2:]),
+        }
+        for p in output.split("\n")
+        if p.strip()
+    ]
+
+    return jsonify(processes)
+
+
 @app.route("/livez")
 def live():
     max_uptime = int(os.getenv("MAX_UPTIME", 0))
