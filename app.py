@@ -48,7 +48,7 @@ def command():
 
 @app.route("/procs")
 def process_list():
-    command = ["ps", "--no-headers", "--format", "pid,uid,args"]
+    command = ["ps", "ax", "--no-headers", "--format", "pid,uid,args"]
     output = subprocess.run(command, capture_output=True, text=True, timeout=5).stdout
 
     processes = [
