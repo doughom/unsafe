@@ -26,6 +26,11 @@ repos:
       - id: conventional-pre-commit
         stages: [commit-msg]
 
+  - repo: https://github.com/pycqa/isort
+    rev: 0a09c783808cfe77bb3269250f663ff733d23302 # 7.0.0
+    hooks:
+      - id: isort
+
   - repo: local
     hooks:
       - id: prettier
