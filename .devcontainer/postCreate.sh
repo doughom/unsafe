@@ -1,5 +1,6 @@
 #!/bin/bash
 
+npm install
 pipx install pip-tools
 python -m venv venv
 # shellcheck disable=SC1091
