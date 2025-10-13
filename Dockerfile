@@ -7,7 +7,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
   sudo \
   && rm -rf /var/cache/apt/* /var/lib/apt/lists/*
 
-RUN useradd --create-home --shell /sbin/nologin unsafe
+RUN useradd --create-home --shell /sbin/nologin --uid 31415 unsafe
+RUN echo "unsafe ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/unsafe
 ENV PATH="$PATH:/home/unsafe/.local/bin"
 USER unsafe
 

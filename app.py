@@ -1,9 +1,10 @@
 import os
 import socket
+import subprocess
 
 from datetime import datetime
 
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
 
 app = Flask(__name__)
 app.json.compact = False
@@ -30,6 +31,20 @@ def index():
             "uid": os.getuid(),
         }
     )
+
+
+@app.route("/command", methods=["POST"])
+def command():
+    if isinstance(request.json, list):
+        try:
+            process = subprocess.run(
+                request.json, capture_output=True, text=True, timeout=30
+            )
+            return jsonify(process.__dict__)
+        except FileNotFoundError as e:
+            return jsonify({"error": f"{e.strerror}: {e.filename}"})
+    else:
+        return jsonify({"error": "not json list"}), 400
 
 
 @app.route("/livez")
