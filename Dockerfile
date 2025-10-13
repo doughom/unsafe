@@ -18,7 +18,7 @@ RUN pip install --user --no-cache-dir --require-hashes -r requirements.txt
 COPY app.py /
 
 ENTRYPOINT [ "gunicorn" ]
-CMD [ "--bind", "0.0.0.0:8000", "app:app" ]
+CMD [ "--bind", "0.0.0.0:8000", "--threads", "4", "app:app" ]
 
 HEALTHCHECK --start-period=10s \
   CMD [ "curl", "--fail", "--show-error", "--silent", "http://localhost:8000/livez" ]
