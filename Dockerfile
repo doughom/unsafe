@@ -3,8 +3,8 @@ FROM python:3.14-slim-trixie
 EXPOSE 8000
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-  curl \
-  sudo \
+  curl=8.* \
+  sudo=1.9.* \
   && rm -rf /var/cache/apt/* /var/lib/apt/lists/*
 
 RUN useradd --create-home --shell /sbin/nologin --uid 31415 unsafe
